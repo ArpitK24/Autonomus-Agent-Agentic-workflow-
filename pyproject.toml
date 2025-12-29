@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "autonomous-qa-agent"
+version = "0.1.0"
+description = "Autonomous QA Agent with Playwright and LangGraph"
+authors = ["Antigravity"]
+readme = "README.md"
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.109.0"
+uvicorn = "^0.27.0"
+playwright = "^1.41.0"
+langchain = "^0.1.0"
+langgraph = "^0.0.10"
+langchain-google-genai = "^0.0.9"
+pydantic = "^2.6.0"
+pydantic-settings = "^2.1.0"
+sqlalchemy = "^2.0.25"
+asyncpg = "^0.29.0"
+python-dotenv = "^1.0.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+black = "^24.1.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
