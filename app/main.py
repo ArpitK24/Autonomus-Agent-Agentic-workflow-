@@ -56,15 +56,24 @@ async def run_test(request: TestRequest):
         final_state = await app_graph.ainvoke(initial_state)
         
         # Update Run Record
+        from datetime import datetime
         async with AsyncSessionLocal() as session:
-            # Need to fetch again or merge. 
-            # Simple update for now
-            pass 
+            from sqlalchemy import select
+            result = await session.execute(select(TestRun).where(TestRun.id == run_id))
+            run_record = result.scalar_one_or_none()
+            if run_record:
+                run_record.status = "completed" if final_state.get("status") == "done" else "failed"
+                run_record.completed_at = datetime.utcnow()
+                await session.commit()
             
         return {
-            "status": "completed", 
+            "status": run_record.status if run_record else "completed", 
             "result": final_state.get("messages")[-1].content,
-            "final_state": final_state,
+            "final_state": {
+                "status": final_state.get("status"),
+                "goal": final_state.get("goal"),
+                "url": final_state.get("url")
+            },
             "run_id": run_id
         }
     except Exception as e:

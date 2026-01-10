@@ -4,7 +4,7 @@ from app.core.config import get_settings
 
 settings = get_settings()
 
-DATABASE_URL = f"postgresql+asyncpg://{settings.POSTGRES_USER}:{settings.POSTGRES_PASSWORD}@{settings.POSTGRES_SERVER}:{settings.POSTGRES_PORT}/{settings.POSTGRES_DB}"
+DATABASE_URL = "sqlite+aiosqlite:///./qa_agent.db"
 
 engine = create_async_engine(DATABASE_URL, echo=True)
 

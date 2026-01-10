@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment
+.env
+
+# Database
+qa_agent.db
+
+# Media
+screenshots/
+videos/
+
+# IDEs
+.vscode/
+.idea/
+
+# Tests
+.pytest_cache/
+manual_test.py
+test_*.py
+debug_gemini.py

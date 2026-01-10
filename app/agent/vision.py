@@ -5,7 +5,7 @@ import json
 settings = get_settings()
 genai.configure(api_key=settings.GEMINI_API_KEY)
 
-vision_model = genai.GenerativeModel("gemini-1.5-flash")
+vision_model = genai.GenerativeModel("models/gemini-2.0-flash")
 
 async def analyze_image(base64_img: str, prompt: str) -> str:
     """Analyzes a base64 encoded image using Gemini."""

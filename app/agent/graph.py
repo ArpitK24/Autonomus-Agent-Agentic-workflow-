@@ -1,6 +1,6 @@
 from langgraph.graph import StateGraph, END
 from app.agent.state import AgentState
-from app.agent.nodes import planner_node, executor_node
+from app.agent.nodes import planner_node, executor_node, verifier_node
 
 # Define Graph
 workflow = StateGraph(AgentState)
@@ -8,6 +8,7 @@ workflow = StateGraph(AgentState)
 # Add Nodes
 workflow.add_node("planner", planner_node)
 workflow.add_node("executor", executor_node)
+workflow.add_node("verifier", verifier_node)
 
 # Set Entry Point
 workflow.set_entry_point("planner")
@@ -20,10 +21,15 @@ def should_continue(state: AgentState):
     return "executor"
 
 def after_execution(state: AgentState):
-    """Return to planner after execution to observe new state."""
+    """Route to verifier after execution."""
     if state.get("status") == "error":
-        # Could route to a specific error handler here
         return "planner"
+    return "verifier"
+
+def after_verification(state: AgentState):
+    """Decide if we are done or need more planning."""
+    if state.get("status") == "done":
+        return END
     return "planner"
 
 workflow.add_conditional_edges(
@@ -38,7 +44,19 @@ workflow.add_conditional_edges(
 workflow.add_conditional_edges(
     "executor",
     after_execution,
-    {"planner": "planner"}
+    {
+        "verifier": "verifier",
+        "planner": "planner"
+    }
+)
+
+workflow.add_conditional_edges(
+    "verifier",
+    after_verification,
+    {
+        "planner": "planner",
+        END: END
+    }
 )
 
 # Compile
