@@ -2,7 +2,7 @@
 name = "autonomous-qa-agent"
 version = "0.1.0"
 description = "Autonomous QA Agent with Playwright and LangGraph"
-authors = ["Antigravity"]
+authors = ["Arpit"]
 readme = "README.md"
 packages = [{include = "app"}]
 
