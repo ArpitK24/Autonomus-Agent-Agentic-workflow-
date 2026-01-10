@@ -55,8 +55,7 @@ graph TD
 ### Step 1: Clone & Install Dependencies
 ```bash
 # Clone the repository
-git clone <your-repo-url>
-cd Autonomous-QA-Agent
+git clone https://github.com/ArpitK24/Autonomus-Agent-Agentic-workflow-.git
 
 # Install Python packages
 pip install fastapi uvicorn playwright langchain langgraph langchain-google-genai sqlalchemy aiosqlite python-dotenv google-generativeai
